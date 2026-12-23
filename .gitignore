@@ -1,0 +1,6 @@
+*.egg-info
+uv.lock
+backups/
+secrets.yaml
+data/
+/synthese.xlsx

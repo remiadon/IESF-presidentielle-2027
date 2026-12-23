@@ -1,0 +1,7 @@
+[core]
+    analytics = false
+    remote = drive
+['remote "drive"']
+    url = gdrive://REMPLACER_PAR_ID_DU_DOSSIER
+    gdrive_acknowledge_abuse = true
+    gdrive_user_credentials_file = tmp/gdrive-credentials.json

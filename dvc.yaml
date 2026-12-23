@@ -1,0 +1,55 @@
+stages:
+  # toujours téléchargé : DVC ne peut pas savoir si le fichier en ligne a changé
+  xlsx_en_ligne:
+    cmd: >-
+      python -c "import os; from urllib.request import urlretrieve;
+      os.makedirs('data', exist_ok=True);
+      urlretrieve('https://docs.google.com/spreadsheets/d/${drive_file_id}/export?format=xlsx', 'data/en_ligne.xlsx')"
+    always_changed: true
+    outs:
+      - data/en_ligne.xlsx
+
+  volet_extraits:
+    cmd: python src/volet_extraits.py data/en_ligne.xlsx data/extraits.csv
+    deps:
+      - src/volet_extraits.py
+      - data/en_ligne.xlsx
+    outs:
+      - data/extraits.csv
+
+  synthese_comptes:
+    cmd: >-
+      python -c "import json, polars as pl;
+      df = pl.read_csv('data/extraits.csv')
+      .group_by('Parti', maintain_order=True)
+      .agg(pl.col('n').eq(q).sum().alias(f'Q{q}') for q in range(1, 6))
+      .with_columns(Total=pl.sum_horizontal(pl.exclude('Parti')));
+      comptes = {ligne.pop('Parti'): ligne for ligne in df.iter_rows(named=True)};
+      json.dump(comptes, open('comptes.json', 'w'), ensure_ascii=False, indent=2)"
+    deps:
+      - data/extraits.csv
+    metrics:
+      - comptes.json:
+          cache: false  # suivi par git
+
+  # le parti répond-il à la question ? score de 0 à 1
+  synthese_scores:
+    cmd: python src/satisfaction.py data/extraits.csv scores.json
+    deps:
+      - src/satisfaction.py
+      - data/extraits.csv
+    params:
+      - satisfaction
+    metrics:
+      - scores.json:
+          cache: false
+
+  # met à jour le classeur en ligne, seulement si un compte ou un score a changé
+  volet_synthese:
+    cmd: python src/generate_xlsx.py ${drive_file_id} comptes.json scores.json synthese.xlsx
+    deps:
+      - src/generate_xlsx.py
+      - comptes.json
+      - scores.json
+    outs:
+      - synthese.xlsx

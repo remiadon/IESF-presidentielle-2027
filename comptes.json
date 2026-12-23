@@ -1,0 +1,170 @@
+{
+  "La France insoumise": {
+    "Q1": 5,
+    "Q2": 7,
+    "Q3": 3,
+    "Q4": 8,
+    "Q5": 8,
+    "Total": 31
+  },
+  "Les Républicains": {
+    "Q1": 4,
+    "Q2": 4,
+    "Q3": 5,
+    "Q4": 5,
+    "Q5": 6,
+    "Total": 24
+  },
+  "Horizons": {
+    "Q1": 2,
+    "Q2": 2,
+    "Q3": 3,
+    "Q4": 5,
+    "Q5": 3,
+    "Total": 15
+  },
+  "Renaissance": {
+    "Q1": 1,
+    "Q2": 4,
+    "Q3": 5,
+    "Q4": 8,
+    "Q5": 10,
+    "Total": 28
+  },
+  "Nouvelle Énergie": {
+    "Q1": 5,
+    "Q2": 0,
+    "Q3": 3,
+    "Q4": 6,
+    "Q5": 3,
+    "Total": 17
+  },
+  "La France humaniste": {
+    "Q1": 4,
+    "Q2": 5,
+    "Q3": 3,
+    "Q4": 4,
+    "Q5": 6,
+    "Total": 22
+  },
+  "Les Écologistes": {
+    "Q1": 5,
+    "Q2": 6,
+    "Q3": 4,
+    "Q4": 6,
+    "Q5": 7,
+    "Total": 28
+  },
+  "Les Patriotes": {
+    "Q1": 1,
+    "Q2": 1,
+    "Q3": 2,
+    "Q4": 5,
+    "Q5": 3,
+    "Total": 12
+  },
+  "Solution démocratique": {
+    "Q1": 6,
+    "Q2": 0,
+    "Q3": 2,
+    "Q4": 2,
+    "Q5": 0,
+    "Total": 10
+  },
+  "Rassemblement national": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Parti communiste français": {
+    "Q1": 0,
+    "Q2": 1,
+    "Q3": 5,
+    "Q4": 7,
+    "Q5": 1,
+    "Total": 14
+  },
+  "Place publique": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Reconquête": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Lutte ouvrière": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Union populaire républicaine": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Debout la France": {
+    "Q1": 6,
+    "Q2": 6,
+    "Q3": 5,
+    "Q4": 13,
+    "Q5": 13,
+    "Total": 43
+  },
+  "Génération écologie": {
+    "Q1": 1,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 2,
+    "Total": 3
+  },
+  "NPA-Révolutionnaires": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Parti animaliste": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Révolution permanente": {
+    "Q1": 0,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 0,
+    "Total": 0
+  },
+  "Équinoxe": {
+    "Q1": 3,
+    "Q2": 0,
+    "Q3": 2,
+    "Q4": 8,
+    "Q5": 7,
+    "Total": 20
+  }
+}
