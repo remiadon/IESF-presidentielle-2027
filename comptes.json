@@ -79,14 +79,6 @@
     "Q5": 0,
     "Total": 0
   },
-  "Parti communiste français": {
-    "Q1": 0,
-    "Q2": 1,
-    "Q3": 5,
-    "Q4": 7,
-    "Q5": 1,
-    "Total": 14
-  },
   "Place publique": {
     "Q1": 0,
     "Q2": 0,
@@ -119,22 +111,6 @@
     "Q5": 0,
     "Total": 0
   },
-  "Debout la France": {
-    "Q1": 6,
-    "Q2": 6,
-    "Q3": 5,
-    "Q4": 13,
-    "Q5": 13,
-    "Total": 43
-  },
-  "Génération écologie": {
-    "Q1": 1,
-    "Q2": 0,
-    "Q3": 0,
-    "Q4": 0,
-    "Q5": 2,
-    "Total": 3
-  },
   "NPA-Révolutionnaires": {
     "Q1": 0,
     "Q2": 0,
@@ -158,6 +134,30 @@
     "Q4": 0,
     "Q5": 0,
     "Total": 0
+  },
+  "Parti communiste français": {
+    "Q1": 0,
+    "Q2": 1,
+    "Q3": 5,
+    "Q4": 7,
+    "Q5": 1,
+    "Total": 14
+  },
+  "Debout la France": {
+    "Q1": 6,
+    "Q2": 6,
+    "Q3": 5,
+    "Q4": 13,
+    "Q5": 13,
+    "Total": 43
+  },
+  "Génération écologie": {
+    "Q1": 1,
+    "Q2": 0,
+    "Q3": 0,
+    "Q4": 0,
+    "Q5": 2,
+    "Total": 3
   },
   "Équinoxe": {
     "Q1": 3,

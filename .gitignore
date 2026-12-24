@@ -4,3 +4,5 @@ backups/
 secrets.yaml
 data/
 /synthese.xlsx
+__pycache__/
+.vscode/

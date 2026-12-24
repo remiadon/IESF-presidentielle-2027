@@ -1,14 +1,11 @@
-"""Met à jour le volet Synthèse du classeur en ligne : nombre d'extraits et pertinence par question."""
+"""Met à jour le volet Synthèse dans une copie locale du classeur : nombre d'extraits et pertinence par question."""
 
 import json
 import sys
 import unicodedata
 from copy import copy
-from datetime import datetime
 from pathlib import Path
-from urllib.request import urlretrieve
 
-from dvc.repo import Repo
 from openpyxl import load_workbook
 
 
@@ -17,14 +14,10 @@ def cle(parti: str) -> str:
     return unicodedata.normalize("NFKD", parti).encode("ascii", "ignore").decode().strip().lower()
 
 
-file_id, comptes, scores, sortie = sys.argv[1:]
+entree, comptes, scores, sortie = sys.argv[1:]
 comptes, scores = json.loads(Path(comptes).read_text()), json.loads(Path(scores).read_text())
 
-# repart de la version en ligne du moment, annotée à la main, et en garde une copie
-copie = Path("backups", f"{datetime.now():%Y%m%d-%H%M%S}.xlsx")
-copie.parent.mkdir(exist_ok=True)
-urlretrieve(f"https://docs.google.com/spreadsheets/d/{file_id}/export?format=xlsx", copie)
-classeur = load_workbook(copie, rich_text=True)
+classeur = load_workbook(entree, rich_text=True)
 volet = classeur["Synthèse"]
 
 # « 1. Méthode scientifique… » -> « 1 », « Total » -> « Total »
@@ -50,9 +43,3 @@ for parti, compte in comptes.items():
         cellule = volet.cell(ligne, colonnes[f"Pertinence Q{n}"], scores.get(parti, {}).get(f"Q{n}", "—"))
         cellule.number_format = "0.00"
 classeur.save(sortie)
-
-# connexion Google du remote DVC : la première fois, une page s'ouvre dans le navigateur
-fichier = Repo().cloud.get_remote_odb().fs.fs.client.CreateFile({"id": file_id})
-fichier.SetContentFile(sortie)
-fichier.Upload()
-print(f"Mis à jour : https://docs.google.com/spreadsheets/d/{file_id}/edit (version précédente : {copie})")
