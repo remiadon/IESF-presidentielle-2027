@@ -8,15 +8,15 @@ stages:
     outs:
     - path: data/en_ligne.xlsx
       hash: md5
-      md5: 175d7291eb6fd001143b3c5e6559c5c6
-      size: 67634
+      md5: 5b3b36fd1c76be8a77b49ea623652e1b
+      size: 67635
   volet_extraits:
     cmd: python src/volet_extraits.py data/en_ligne.xlsx data/extraits.csv
     deps:
     - path: data/en_ligne.xlsx
       hash: md5
-      md5: 175d7291eb6fd001143b3c5e6559c5c6
-      size: 67634
+      md5: 5b3b36fd1c76be8a77b49ea623652e1b
+      size: 67635
     - path: src/volet_extraits.py
       hash: md5
       md5: bb9d74f72cb1d9530e03177cf3d0ff99
@@ -48,14 +48,14 @@ stages:
       .group_by('Parti', maintain_order=True) .agg(pl.col('n').eq(q).sum().alias(f'Q{q}')
       for q in range(1, 6)) .with_columns(Total=pl.sum_horizontal(pl.exclude('Parti')));
       comptes = {ligne.pop('Parti'): ligne for ligne in df.iter_rows(named=True)};
-      json.dump(comptes, open('comptes.json', 'w'), ensure_ascii=False, indent=2)\""
+      json.dump(comptes, open('metrics/comptes.json', 'w'), ensure_ascii=False, indent=2)\""
     deps:
     - path: data/extraits.csv
       hash: md5
       md5: 28aef31d9896b2858e442d159e94c632
       size: 136989
     outs:
-    - path: comptes.json
+    - path: metrics/comptes.json
       hash: md5
       md5: 2bb6f05645f26e56b2408bcac8a2b064
       size: 2335
@@ -75,30 +75,30 @@ stages:
       md5: a0c356a46037602eee353b8d788c07c3
       size: 583
   volet_synthese:
-    cmd: python src/generate_xlsx.py data/en_ligne.xlsx comptes.json scores.json
-      synthese.xlsx
+    cmd: python src/generate_xlsx.py data/en_ligne.xlsx metrics/comptes.json 
+      metrics/scores.json synthese.xlsx
     deps:
-    - path: comptes.json
+    - path: data/en_ligne.xlsx
+      hash: md5
+      md5: 5b3b36fd1c76be8a77b49ea623652e1b
+      size: 67635
+    - path: metrics/comptes.json
       hash: md5
       md5: 2bb6f05645f26e56b2408bcac8a2b064
       size: 2335
-    - path: data/en_ligne.xlsx
+    - path: metrics/scores.json
       hash: md5
-      md5: 175d7291eb6fd001143b3c5e6559c5c6
-      size: 67634
-    - path: scores.json
-      hash: md5
-      md5: f61aaa2a23d81ad83d4461d85fe33be1
-      size: 874
+      md5: b54718b76297623c7eede14f321230ce
+      size: 873
     - path: src/generate_xlsx.py
       hash: md5
-      md5: 37211a35b097c8d83219eb1b21187f49
-      size: 2123
+      md5: 2bafdfed4d5360800fd7ae28bcb123b3
+      size: 3865
     outs:
     - path: synthese.xlsx
       hash: md5
-      md5: b7d3656c4dd68f4b2b328ada859c57bd
-      size: 72547
+      md5: f8d651e54b23b1ba66c3881aec4cfe0a
+      size: 73445
   satisfaction:
     cmd: python src/satisfaction.py data/extraits.csv data/satisfaction.csv
     deps:
@@ -136,7 +136,8 @@ stages:
       md5: a790df10a28dafe514bc41619f632536
       size: 1369
   score_via_instruction_pour_sortie_structurée:
-    cmd: python src/satisfaction.py data/extraits.csv scores_instruction.json
+    cmd: python src/satisfaction.py data/extraits.csv 
+      metrics/scores_instruction.json metrics/raisonnements.json
     deps:
     - path: data/extraits.csv
       hash: md5
@@ -144,8 +145,8 @@ stages:
       size: 136989
     - path: src/satisfaction.py
       hash: md5
-      md5: 7023361805bfcb5c4ed81b4bc157ae56
-      size: 2278
+      md5: 2111fe256cd394c0b62f9e50cddc8794
+      size: 2577
     params:
       params.yaml:
         satisfaction:
@@ -170,17 +171,21 @@ stages:
             à laquelle elles répondent.\n\n<question>\n{question}\n</question>\n\n\
             <extraits>\n{reponse}\n</extraits>\n"
     outs:
-    - path: scores_instruction.json
+    - path: metrics/raisonnements.json
       hash: md5
-      md5: 25ae32fa8cafc88a970bfcb2c97dfea8
-      size: 1240
+      md5: 984c4247690ff477128df2584a7ebdbf
+      size: 28290
+    - path: metrics/scores_instruction.json
+      hash: md5
+      md5: d747f1556182871bb53a2422315b4609
+      size: 1242
   score_via_encodeur_croisé:
     cmd: "python -c \"from sentence_transformers import CrossEncoder; from satisfaction
       import ecrire_scores, lire_reponses; df = lire_reponses('data/extraits.csv');
       notes = CrossEncoder('nvidia/Nemotron-3.5-Rerank-1B-BF16', model_kwargs={'dtype':
       'bfloat16'}) .predict(df.select('question', 'extrait').rows(), batch_size=4).astype(float);
       notes = (notes - (-3.83)) / (-3.47 - (-3.83)); ecrire_scores(df, notes.clip(0,
-      1).round(2).tolist(), 'scores_encodeur_croise.json')\""
+      1).round(2).tolist(), 'metrics/scores_encodeur_croise.json')\""
     deps:
     - path: data/extraits.csv
       hash: md5
@@ -188,30 +193,30 @@ stages:
       size: 136989
     - path: src/satisfaction.py
       hash: md5
-      md5: 7023361805bfcb5c4ed81b4bc157ae56
-      size: 2278
+      md5: 2111fe256cd394c0b62f9e50cddc8794
+      size: 2577
     outs:
-    - path: scores_encodeur_croise.json
+    - path: metrics/scores_encodeur_croise.json
       hash: md5
       md5: bd30de9b27f2d211db884d5437d96ee9
       size: 1277
   fusion_scores:
     cmd: python -c "import polars as pl; df = 
-      pl.concat([pl.read_json('scores_instruction.json'), 
-      pl.read_json('scores_encodeur_croise.json')]); 
+      pl.concat([pl.read_json('metrics/scores_instruction.json'), 
+      pl.read_json('metrics/scores_encodeur_croise.json')]); 
       df.select(pl.struct(pl.col(parti).struct.field('*').mean().round(3)).alias(parti)
-      for parti in df.columns) .write_ndjson('scores.json')"
+      for parti in df.columns) .write_ndjson('metrics/scores.json')"
     deps:
-    - path: scores_encodeur_croise.json
+    - path: metrics/scores_encodeur_croise.json
       hash: md5
       md5: bd30de9b27f2d211db884d5437d96ee9
       size: 1277
-    - path: scores_instruction.json
+    - path: metrics/scores_instruction.json
       hash: md5
-      md5: 25ae32fa8cafc88a970bfcb2c97dfea8
-      size: 1240
+      md5: d747f1556182871bb53a2422315b4609
+      size: 1242
     outs:
-    - path: scores.json
+    - path: metrics/scores.json
       hash: md5
-      md5: f61aaa2a23d81ad83d4461d85fe33be1
-      size: 874
+      md5: b54718b76297623c7eede14f321230ce
+      size: 873

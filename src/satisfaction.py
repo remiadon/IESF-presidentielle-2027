@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 
 class Satisfaction(BaseModel):
-    raisonnement: str  # avant le score, pour que le modèle raisonne d'abord ; il n'est pas conservé
+    raisonnement: str  # avant le score, pour que le modèle raisonne d'abord
     score: float = Field(ge=0, le=1)
 
 
@@ -29,31 +29,37 @@ def lire_reponses(source: str) -> pl.DataFrame:
     )
 
 
-def ecrire_scores(df: pl.DataFrame, notes: Iterable[float], sortie: str) -> None:
-    """{parti: {"Q1": score, …}}, pour « dvc metrics diff »."""
+def ecrire_scores(df: pl.DataFrame, notes: Iterable[float | str], sortie: str) -> None:
+    """{parti: {"Q1": score ou raisonnement, …}}, pour « dvc metrics diff »."""
     scores = {}
     for parti, n, note in zip(df["Parti"], df["n"], notes, strict=True):
         scores.setdefault(parti, {})[f"Q{n}"] = note
     Path(sortie).write_text(json.dumps(scores, ensure_ascii=False, indent=2))
 
 
-def noter(questions: Iterable[str], reponses: Iterable[str]) -> list[float]:
+def evaluer(questions: Iterable[str], reponses: Iterable[str]) -> list[Satisfaction]:
     params = yaml.safe_load(Path("params.yaml").read_text())["satisfaction"]
     cle = yaml.safe_load(Path("secrets.yaml").read_text())["mistral_api_key"]
     # réessaie pendant 2 minutes au plus si l'API est saturée
     client = Mistral(cle, retry_config=RetryConfig("backoff", BackoffStrategy(1000, 20000, 2, 120000), False))
     modele = outlines.from_mistral(client, params["model"])
 
-    def note(question: str, reponse: str) -> float:
+    def evaluation(question: str, reponse: str) -> Satisfaction:
         prompt = params["prompt"].format(question=question, reponse=reponse)
         resultat = modele(prompt, Satisfaction, temperature=0, random_seed=42)
-        return Satisfaction.model_validate_json(resultat).score
+        return Satisfaction.model_validate_json(resultat)
 
     with ThreadPoolExecutor(8) as pool:
-        return list(pool.map(note, questions, reponses))
+        return list(pool.map(evaluation, questions, reponses))
+
+
+def noter(questions: Iterable[str], reponses: Iterable[str]) -> list[float]:
+    return [e.score for e in evaluer(questions, reponses)]
 
 
 if __name__ == "__main__":
-    source, sortie = sys.argv[1:]
+    source, scores, raisonnements = sys.argv[1:]
     df = lire_reponses(source)
-    ecrire_scores(df, noter(df["question"], df["extrait"]), sortie)
+    evaluations = evaluer(df["question"], df["extrait"])
+    ecrire_scores(df, [e.score for e in evaluations], scores)
+    ecrire_scores(df, [e.raisonnement for e in evaluations], raisonnements)
