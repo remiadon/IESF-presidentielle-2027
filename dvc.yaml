@@ -32,48 +32,18 @@ stages:
       - metrics/comptes.json:
           cache: false  # suivi par git
 
-  # méthode 1 : un modèle Mistral lit la question et la réponse, raisonne, puis donne un score de 0 à 1
+  # un modèle Mistral lit la question et la réponse, puis donne trois sous-notes de 1 à 10, satisfaction.runs fois ;
+  # le score final, de 0,1 à 1, est la moyenne de toutes ces notes
   score_via_instruction_pour_sortie_structurée:
-    cmd: python src/satisfaction.py data/extraits.csv metrics/scores_instruction.json metrics/raisonnements.json
+    cmd: python src/satisfaction.py data/extraits.csv metrics/sous_notes.json metrics/scores.json
     deps:
       - src/satisfaction.py
       - data/extraits.csv
     params:
       - satisfaction
     metrics:
-      - metrics/scores_instruction.json:
+      - metrics/sous_notes.json:
           cache: false
-      - metrics/raisonnements.json:  # pourquoi le modèle a donné ce score ; pour relecture, absent du rendu final
-          cache: false
-
-  # méthode 2 : un CrossEncoder, en local, note la proximité de la question et de la réponse, ramenée entre 0 et 1
-  score_via_encodeur_croisé:
-    cmd: >-
-      python -c "from sentence_transformers import CrossEncoder;
-      from satisfaction import ecrire_scores, lire_reponses;
-      df = lire_reponses('data/extraits.csv');
-      notes = CrossEncoder('${encodeur_croise.model}', model_kwargs={'dtype': 'bfloat16'})
-      .predict(df.select('question', 'extrait').rows(), batch_size=4).astype(float);
-      notes = (notes - (${encodeur_croise.min})) / (${encodeur_croise.max} - (${encodeur_croise.min}));
-      ecrire_scores(df, notes.clip(0, 1).round(2).tolist(), 'metrics/scores_encodeur_croise.json')"
-    deps:
-      - src/satisfaction.py
-      - data/extraits.csv
-    metrics:
-      - metrics/scores_encodeur_croise.json:
-          cache: false
-
-  # score final : moyenne des deux méthodes
-  fusion_scores:
-    cmd: >-
-      python -c "import polars as pl;
-      df = pl.concat([pl.read_json('metrics/scores_instruction.json'), pl.read_json('metrics/scores_encodeur_croise.json')]);
-      df.select(pl.struct(pl.col(parti).struct.field('*').mean().round(3)).alias(parti) for parti in df.columns)
-      .write_ndjson('metrics/scores.json')"
-    deps:
-      - metrics/scores_instruction.json
-      - metrics/scores_encodeur_croise.json
-    metrics:
       - metrics/scores.json:
           cache: false
 

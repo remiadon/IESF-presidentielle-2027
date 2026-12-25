@@ -5,3 +5,4 @@
   2. quelques lignes de `python -c`, avec Polars pour les données ;
   3. un script dans `src/`, seulement si la logique est trop longue pour `python -c` ou partagée entre plusieurs étapes.
 - Les prompts, modèles et liens vont dans `params.yaml`, pas dans le code.
+- **Le prompt ne dit pas comment noter.** L'échelle, les bornes et le sens de chaque note sont imposés par le modèle Pydantic (`Field(ge=…, le=…, description=…)`), jamais par `params.yaml`.
