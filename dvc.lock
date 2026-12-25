@@ -56,17 +56,17 @@ stages:
       size: 2335
     - path: metrics/scores.json
       hash: md5
-      md5: df1051b5bdfe874750632bd0f575aab8
-      size: 1266
+      md5: f9b383c0d44d551a1d7184ac5152ca6f
+      size: 1265
     - path: src/generate_xlsx.py
       hash: md5
-      md5: 2bafdfed4d5360800fd7ae28bcb123b3
-      size: 3865
+      md5: 97e6878705363537efc1b7503367a3f9
+      size: 3860
     outs:
     - path: synthese.xlsx
       hash: md5
-      md5: ac0465a5693800b40b35478fe8fb0ce2
-      size: 73286
+      md5: 9004f33ea724e218d19654da805b1a64
+      size: 73242
   score_via_instruction_pour_sortie_structurée:
     cmd: python src/satisfaction.py data/extraits.csv metrics/sous_notes.json 
       metrics/scores.json
@@ -77,8 +77,8 @@ stages:
       size: 136989
     - path: src/satisfaction.py
       hash: md5
-      md5: a75191b5cb41577d52a2ee9a916df6fe
-      size: 3852
+      md5: 8f758caa2d252cc7825bc7009df93237
+      size: 3857
     params:
       params.yaml:
         satisfaction:
@@ -95,9 +95,9 @@ stages:
     outs:
     - path: metrics/scores.json
       hash: md5
-      md5: df1051b5bdfe874750632bd0f575aab8
-      size: 1266
+      md5: f9b383c0d44d551a1d7184ac5152ca6f
+      size: 1265
     - path: metrics/sous_notes.json
       hash: md5
-      md5: deda0a4504f6d5e6fa8f686cc8700cfd
-      size: 5141
+      md5: 3321f64e2d9cc4c80bc152562f65aa57
+      size: 5428

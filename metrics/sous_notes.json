@@ -1,313 +1,313 @@
 {
   "La France insoumise": {
     "Q1": {
-      "lien": 9.0,
+      "pertinence": 9.0,
       "precision": 7.0,
-      "ampleur": 8.0
+      "impact": 8.0
     },
     "Q2": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 8.33
+      "impact": 9.0
     },
     "Q3": {
-      "lien": 3.0,
+      "pertinence": 3.0,
       "precision": 2.0,
-      "ampleur": 4.0
+      "impact": 4.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Les Républicains": {
     "Q1": {
-      "lien": 7.0,
-      "precision": 5.0,
-      "ampleur": 6.0
+      "pertinence": 7.0,
+      "precision": 6.0,
+      "impact": 8.0
     },
     "Q2": {
-      "lien": 9.0,
+      "pertinence": 9.0,
       "precision": 8.0,
-      "ampleur": 7.67
+      "impact": 8.0
     },
     "Q3": {
-      "lien": 9.0,
+      "pertinence": 9.0,
       "precision": 8.0,
-      "ampleur": 8.0
+      "impact": 8.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 10.0,
-      "ampleur": 9.0
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Horizons": {
     "Q1": {
-      "lien": 1.0,
+      "pertinence": 1.0,
       "precision": 1.0,
-      "ampleur": 1.0
+      "impact": 1.0
     },
     "Q2": {
-      "lien": 7.0,
+      "pertinence": 7.0,
       "precision": 8.0,
-      "ampleur": 8.0
+      "impact": 8.0
     },
     "Q3": {
-      "lien": 5.0,
+      "pertinence": 5.0,
       "precision": 3.0,
-      "ampleur": 4.0
+      "impact": 4.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.33
+      "impact": 9.33
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Renaissance": {
     "Q1": {
-      "lien": 5.0,
+      "pertinence": 5.0,
       "precision": 5.0,
-      "ampleur": 5.0
+      "impact": 5.0
     },
     "Q2": {
-      "lien": 7.0,
+      "pertinence": 7.0,
       "precision": 8.0,
-      "ampleur": 7.67
+      "impact": 8.0
     },
     "Q3": {
-      "lien": 8.0,
+      "pertinence": 8.0,
       "precision": 7.0,
-      "ampleur": 7.0
+      "impact": 7.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.67
+      "impact": 10.0
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Nouvelle Énergie": {
     "Q1": {
-      "lien": 8.33,
+      "pertinence": 9.0,
       "precision": 7.0,
-      "ampleur": 7.0
+      "impact": 8.0
     },
     "Q3": {
-      "lien": 7.0,
+      "pertinence": 7.0,
       "precision": 5.0,
-      "ampleur": 6.0
+      "impact": 6.0
     },
     "Q4": {
-      "lien": 10.0,
-      "precision": 7.0,
-      "ampleur": 9.0
+      "pertinence": 10.0,
+      "precision": 8.0,
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 5.0,
-      "precision": 1.0,
-      "ampleur": 5.0
+      "pertinence": 6.33,
+      "precision": 2.33,
+      "impact": 5.67
     }
   },
   "La France humaniste": {
     "Q1": {
-      "lien": 7.0,
+      "pertinence": 7.0,
       "precision": 4.0,
-      "ampleur": 6.0
+      "impact": 6.0
     },
     "Q2": {
-      "lien": 9.0,
+      "pertinence": 9.0,
       "precision": 8.0,
-      "ampleur": 7.33
+      "impact": 8.0
     },
     "Q3": {
-      "lien": 7.0,
-      "precision": 6.67,
-      "ampleur": 6.0
+      "pertinence": 7.0,
+      "precision": 6.0,
+      "impact": 6.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 10.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Les Écologistes": {
     "Q1": {
-      "lien": 9.33,
-      "precision": 7.33,
-      "ampleur": 8.0
+      "pertinence": 10.0,
+      "precision": 7.67,
+      "impact": 8.67
     },
     "Q2": {
-      "lien": 9.0,
+      "pertinence": 9.0,
       "precision": 8.0,
-      "ampleur": 7.0
+      "impact": 7.0
     },
     "Q3": {
-      "lien": 9.0,
+      "pertinence": 9.0,
       "precision": 7.0,
-      "ampleur": 8.0
+      "impact": 8.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 8.0,
-      "ampleur": 9.0
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Les Patriotes": {
     "Q1": {
-      "lien": 5.0,
+      "pertinence": 6.33,
       "precision": 5.0,
-      "ampleur": 5.0
+      "impact": 5.67
     },
     "Q2": {
-      "lien": 3.67,
-      "precision": 3.67,
-      "ampleur": 4.67
+      "pertinence": 4.33,
+      "precision": 3.33,
+      "impact": 4.33
     },
     "Q3": {
-      "lien": 5.0,
+      "pertinence": 5.0,
       "precision": 3.0,
-      "ampleur": 4.0
+      "impact": 4.0
     },
     "Q4": {
-      "lien": 9.0,
-      "precision": 5.33,
-      "ampleur": 8.0
+      "pertinence": 9.0,
+      "precision": 6.0,
+      "impact": 8.0
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 8.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Solution démocratique": {
     "Q1": {
-      "lien": 9.0,
+      "pertinence": 9.0,
       "precision": 7.0,
-      "ampleur": 7.0
+      "impact": 7.67
     },
     "Q3": {
-      "lien": 1.0,
+      "pertinence": 1.0,
       "precision": 1.0,
-      "ampleur": 1.0
+      "impact": 1.0
     },
     "Q4": {
-      "lien": 1.0,
+      "pertinence": 1.0,
       "precision": 1.0,
-      "ampleur": 1.0
+      "impact": 1.0
     }
   },
   "Parti communiste français": {
     "Q2": {
-      "lien": 1.67,
+      "pertinence": 1.67,
       "precision": 1.0,
-      "ampleur": 1.0
+      "impact": 1.33
     },
     "Q3": {
-      "lien": 7.0,
-      "precision": 5.0,
-      "ampleur": 6.0
+      "pertinence": 7.0,
+      "precision": 4.0,
+      "impact": 6.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 7.0,
-      "ampleur": 9.0
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 5.0,
+      "pertinence": 5.0,
       "precision": 1.0,
-      "ampleur": 5.0
+      "impact": 3.67
     }
   },
   "Debout la France": {
     "Q1": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 8.0
+      "impact": 8.0
     },
     "Q2": {
-      "lien": 8.0,
+      "pertinence": 8.0,
       "precision": 7.0,
-      "ampleur": 7.0
+      "impact": 7.0
     },
     "Q3": {
-      "lien": 7.0,
+      "pertinence": 7.0,
       "precision": 6.0,
-      "ampleur": 5.0
+      "impact": 6.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     }
   },
   "Génération écologie": {
     "Q1": {
-      "lien": 5.0,
+      "pertinence": 5.0,
       "precision": 1.0,
-      "ampleur": 5.0
+      "impact": 3.0
     },
     "Q5": {
-      "lien": 5.0,
+      "pertinence": 5.0,
       "precision": 1.0,
-      "ampleur": 5.0
+      "impact": 5.0
     }
   },
   "Équinoxe": {
     "Q1": {
-      "lien": 8.0,
+      "pertinence": 9.0,
       "precision": 5.0,
-      "ampleur": 7.0
+      "impact": 7.0
     },
     "Q3": {
-      "lien": 7.0,
+      "pertinence": 7.0,
       "precision": 6.0,
-      "ampleur": 6.0
+      "impact": 6.0
     },
     "Q4": {
-      "lien": 10.0,
+      "pertinence": 10.0,
       "precision": 9.0,
-      "ampleur": 9.0
+      "impact": 9.0
     },
     "Q5": {
-      "lien": 5.0,
+      "pertinence": 5.0,
       "precision": 1.0,
-      "ampleur": 5.0
+      "impact": 1.0
     }
   }
 }

@@ -1,4 +1,4 @@
-"""Met à jour le volet Synthèse dans une copie locale du classeur : comptes et pertinence par question."""
+"""Met à jour le volet Synthèse dans une copie locale du classeur : comptes et scores par question."""
 
 import json
 import sys
@@ -26,7 +26,7 @@ if absents := [parti for parti in comptes if cle(parti) not in lignes]:
     sys.exit(f"Ajoutez ces partis au volet Synthèse du classeur en ligne : {absents}")
 
 QUESTIONS = [f"Q{n}" for n in range(1, 6)]
-noms = [*(f"Compte {q}" for q in QUESTIONS), "Total compte", *(f"Pertinence {q}" for q in QUESTIONS)]
+noms = [*(f"Compte {q}" for q in QUESTIONS), "Total compte", *(f"Score {q}" for q in QUESTIONS)]
 
 # les colonnes sont repérées par leur position, à partir de « Compte Q1 » : les titres sont saisis à la main
 debut = next((c.column for c in volet[1] if c.value == "Compte Q1"), None)
@@ -34,7 +34,7 @@ if debut is None:
     sys.exit("Colonne « Compte Q1 » introuvable dans le volet Synthèse du classeur en ligne")
 colonnes = range(debut, debut + len(noms))
 titres = [str(volet.cell(1, c).value or "Compte") for c in colonnes]
-if inconnus := [t for t in titres if t.split()[0] not in {"Compte", "Total", "Pertinence"}]:
+if inconnus := [t for t in titres if t.split()[0] not in {"Compte", "Total", "Score", "Pertinence"}]:
     sys.exit(f"Ces colonnes du volet Synthèse seraient écrasées, déplacez-les : {inconnus}")
 
 for colonne, nom in zip(colonnes, noms):
@@ -45,7 +45,7 @@ for colonne, nom in zip(colonnes, noms):
         if lettre in volet.column_dimensions:  # une seule entrée couvre toutes les colonnes de droite
             volet.column_dimensions[lettre].width = 12
     volet.cell(1, colonne, nom)
-    if nom.startswith("Pertinence"):
+    if nom.startswith("Score"):
         for ligne in lignes.values():
             volet.cell(ligne, colonne).number_format = "0.00"
 

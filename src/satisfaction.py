@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 class Satisfaction(BaseModel):
     """Trois notes entières. Utilise toute l'échelle : 5 est une note moyenne, 9 et 10 sont exceptionnels."""
 
-    lien: int = Field(
+    pertinence: int = Field(
         ge=1,
         le=10,
         description="Les mesures répondent-elles directement à la question ? Répondre à une seule de ses parties suffit. "
@@ -32,7 +32,7 @@ class Satisfaction(BaseModel):
         "5 : l'action est claire, sans chiffre ni calendrier. "
         "10 : moyens, montants, échéances et institutions sont donnés.",
     )
-    ampleur: int = Field(
+    impact: int = Field(
         ge=1,
         le=10,
         description="Les mesures qui répondent à la question peuvent-elles changer la situation ? 1 : aucun effet. "
